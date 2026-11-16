@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ───────────── Design tokens (paleta SOS Estética) ───────────── */
+@theme inline {
+  --color-cream: #f5f0eb;
+  --color-blush: #fbe9dc;
+  --color-sand: #dcc1a4;
+  --color-caramel: #b88a68;
+  --color-rose: #b99690;
+  --color-mauve: #a8687a;
+  --color-wine: #8a2f4a;
+  --color-wine-deep: #6b1a33;
+  --color-gold: #a67c52;
+  --color-body: #7d4457;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-poppins), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-wine);
+    color: var(--color-cream);
+  }
+}
+
+/* Revelação ao rolar (usado pelo componente <Reveal />) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
