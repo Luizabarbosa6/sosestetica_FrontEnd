@@ -11,9 +11,7 @@ interface ModalProps {
   children: ReactNode;
 }
 
-/**
- * Modal baseado no <dialog> nativo: foco preso, ESC e backdrop já tratados pelo navegador.
- */
+
 export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -41,7 +39,7 @@ export function Modal({ open, onClose, labelledBy, children }: ModalProps) {
       onClick={(event) => {
         if (event.target === dialogRef.current) onClose();
       }}
-      className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden rounded-[2rem] bg-cream p-0 text-body shadow-2xl backdrop:bg-wine-deep/60 backdrop:backdrop-blur-sm open:flex open:flex-col"
+      className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-2xl overflow-hidden rounded-[2rem] bg-cream p-0 text-body shadow-2xl backdrop:bg-wine-deep/70 open:flex open:flex-col"
     >
       <button
         type="button"
