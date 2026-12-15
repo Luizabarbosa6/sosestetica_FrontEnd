@@ -23,8 +23,8 @@ function DetailBlock({ title, children }: { title: string; children: React.React
 
 export function BookingDialogContent({ procedure }: BookingDialogContentProps) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+    <div className="flex min-h-0 flex-auto flex-col">
+      <div className="min-h-0 flex-auto overflow-y-auto overscroll-contain">
         <div className="relative aspect-video w-full bg-blush">
           <Image
             src={procedure.image.src}
@@ -70,7 +70,7 @@ export function BookingDialogContent({ procedure }: BookingDialogContentProps) {
         </div>
       </div>
 
-      <div className="border-t border-sand/60 bg-blush px-6 py-5 md:px-8">
+      <div className="shrink-0 border-t border-sand/60 bg-blush px-6 py-5 md:px-8">
         <BookingForm procedure={procedure} />
       </div>
     </div>
