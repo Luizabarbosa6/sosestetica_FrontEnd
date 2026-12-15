@@ -10,7 +10,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-svh items-center justify-center overflow-hidden bg-wine-deep text-cream"
+      className="relative isolate flex min-h-lvh items-center justify-center overflow-hidden bg-wine-deep text-cream"
     >
       {/* Poster visível para quem prefere menos movimento (o vídeo fica oculto). */}
       <Image
@@ -27,7 +27,7 @@ export function HeroSection() {
         className="absolute inset-0 -z-10 bg-gradient-to-b from-wine-deep/45 via-wine/20 to-wine-deep/65"
       />
 
-      <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-6 pb-28 pt-28 text-center">
+      <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-6 pb-44 pt-[calc(6rem+env(safe-area-inset-top))] text-center md:pb-28 md:pt-28">
         <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-sand">
           Recife · desde {siteConfig.foundedYear}
         </p>
@@ -53,13 +53,16 @@ export function HeroSection() {
         </ButtonLink>
       </div>
 
-      <a
-        href="#sobre"
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-[10px] font-medium uppercase tracking-[0.3em] text-cream/80 transition-colors hover:text-white"
-      >
-        Conheça o consultório
-        <ChevronDown aria-hidden className="size-4 motion-safe:animate-bounce" />
-      </a>
+      {/* Indicador de rolagem: centralizado e sem quebra de linha */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-28 flex justify-center md:bottom-10">
+        <a
+          href="#sobre"
+          className="pointer-events-auto flex flex-col items-center gap-1 whitespace-nowrap py-2 pl-[0.3em] text-center text-[10px] font-medium uppercase tracking-[0.3em] text-cream/80 transition-colors hover:text-white"
+        >
+          Conheça o consultório
+          <ChevronDown aria-hidden className="size-4 motion-safe:animate-bounce" />
+        </a>
+      </div>
     </section>
   );
 }

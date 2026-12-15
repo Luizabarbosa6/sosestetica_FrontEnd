@@ -4,6 +4,7 @@ import { ArrowUpRight, Clock } from "@/components/ui/icons";
 import { categoryLabels } from "@/data/procedures";
 import type { Procedure } from "@/domain/types";
 import { OpenBookingButton } from "@/components/features/booking/OpenBookingButton";
+import { ClickableCard } from "./ClickableCard";
 
 interface ProcedureCardProps {
   procedure: Procedure;
@@ -14,9 +15,9 @@ export function ProcedureCard({ procedure, index }: ProcedureCardProps) {
   const titleId = `procedure-${procedure.id}`;
 
   return (
-    <article
+    <ClickableCard
       aria-labelledby={titleId}
-      className="group relative flex h-full flex-col rounded-[2rem] border border-sand/50 bg-cream p-2.5 shadow-sm shadow-wine/5 transition duration-300 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-2xl hover:shadow-wine/15 focus-within:ring-2 focus-within:ring-wine/40"
+      className="group relative flex h-full cursor-pointer flex-col rounded-[2rem] border border-sand/50 bg-cream p-2.5 shadow-sm shadow-wine/5 transition duration-300 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-2xl hover:shadow-wine/15 focus-within:ring-2 focus-within:ring-wine/40"
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-blush md:aspect-[5/4]">
         <Image
@@ -67,7 +68,7 @@ export function ProcedureCard({ procedure, index }: ProcedureCardProps) {
           <OpenBookingButton
             procedure={procedure}
             variant="ghost"
-            className="static cursor-pointer px-0 after:absolute after:inset-0 after:rounded-[2rem] after:content-['']"
+            className="cursor-pointer px-0"
             trailingIcon={
               <span className="grid size-8 place-items-center rounded-full bg-wine text-cream transition duration-300 group-hover:bg-wine-deep group-hover:shadow-md">
                 <ArrowUpRight
@@ -82,6 +83,6 @@ export function ProcedureCard({ procedure, index }: ProcedureCardProps) {
           </OpenBookingButton>
         </div>
       </div>
-    </article>
+    </ClickableCard>
   );
 }
