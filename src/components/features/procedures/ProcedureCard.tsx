@@ -32,20 +32,20 @@ export function ProcedureCard({ procedure, index }: ProcedureCardProps) {
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-deep/55 via-transparent to-transparent"
         />
 
-        <Chip tone="soft" className="absolute left-3 top-3">
+        <Chip tone="soft" className="pointer-events-none absolute left-3 top-3">
           {categoryLabels[procedure.category]}
         </Chip>
 
         {typeof index === "number" && (
           <span
             aria-hidden
-            className="absolute right-4 top-2 font-serif text-5xl leading-none text-cream/40"
+            className="pointer-events-none absolute right-4 top-2 font-serif text-5xl leading-none text-cream/40"
           >
             {String(index + 1).padStart(2, "0")}
           </span>
         )}
 
-        <p className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-cream/95 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-wine shadow-md backdrop-blur-sm">
+        <p className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-cream/95 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.15em] text-wine shadow-md backdrop-blur-sm">
           <Clock aria-hidden className="size-3.5 text-gold" />
           {procedure.durationLabel}
         </p>
@@ -68,7 +68,7 @@ export function ProcedureCard({ procedure, index }: ProcedureCardProps) {
           <OpenBookingButton
             procedure={procedure}
             variant="ghost"
-            className="cursor-pointer px-0"
+            className="static cursor-pointer px-0 after:absolute after:inset-0 after:z-10 after:rounded-[2rem] after:content-['']"
             trailingIcon={
               <span className="grid size-8 place-items-center rounded-full bg-wine text-cream transition duration-300 group-hover:bg-wine-deep group-hover:shadow-md">
                 <ArrowUpRight
