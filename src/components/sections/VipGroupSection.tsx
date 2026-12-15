@@ -1,5 +1,4 @@
 import { ButtonLink } from "@/components/ui/Button";
-import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -18,10 +17,15 @@ export function VipGroupSection() {
           title="Entre no grupo VIP do WhatsApp"
           description="Um espaço para clientes e pessoas próximas ao consultório, com novidades, condições especiais e avisos importantes."
         />
-        <ul className="mt-8 flex flex-wrap justify-center gap-3">
+        <ul className="mt-8 flex flex-wrap justify-center gap-3 md:mt-10">
           {perks.map((perk) => (
             <li key={perk}>
-              <Chip className="border border-cream/30 text-cream">{perk}</Chip>
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-cream/10 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.15em] text-cream shadow-sm backdrop-blur-sm md:px-5 md:text-xs">
+                <span aria-hidden className="text-gold">
+                  ✓
+                </span>
+                {perk}
+              </span>
             </li>
           ))}
         </ul>

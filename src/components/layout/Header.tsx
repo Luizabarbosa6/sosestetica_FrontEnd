@@ -10,13 +10,17 @@ import { cn } from "@/lib/cn";
 import { getGeneralContactUrl } from "@/services/contact";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const MOBILE_MENU_ID = "mobile-menu";
 
 export function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const scrolled = useScrolled(24);
   const [menuOpen, setMenuOpen] = useState(false);
-  const solid = scrolled || menuOpen;
+  const solid = !isHome || scrolled || menuOpen;
   const contactUrl = getGeneralContactUrl();
 
   useEffect(() => {

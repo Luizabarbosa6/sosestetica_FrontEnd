@@ -7,6 +7,7 @@ import { media } from "@/config/media";
 import { siteConfig } from "@/config/site";
 import { owners } from "@/data/owners";
 
+
 export function AboutSection() {
   return (
     <Section id="sobre" labelledBy="sobre-title">
@@ -49,6 +50,13 @@ export function AboutSection() {
               necessidades do seu cabelo antes de indicar qualquer procedimento.
             </p>
           </div>
+
+          <a
+            href="/nossa-historia"
+            className="mt-6 inline-flex rounded-full bg-wine px-7 py-3 text-sm font-medium text-cream transition hover:bg-wine-deep"
+          >
+            Conheça nossa história
+          </a>
 
           <ul className="mt-8 space-y-3 border-t border-sand pt-6">
             {owners.map((owner) => (

@@ -1,8 +1,3 @@
-/**
- * Configuração central do site: marca, contato e links externos.
- * Valores sensíveis a ambiente vêm de variáveis NEXT_PUBLIC_* (veja .env.example).
- */
-const env = process.env;
 
 export const siteConfig = {
   name: "SOS Estética",
@@ -25,11 +20,18 @@ export const siteConfig = {
     instagramHandle: "sosesteticaa",
     instagramUrl: "https://www.instagram.com/sosesteticaa/",
   },
-  links: {
+   links: {
     vipGroup: process.env.NEXT_PUBLIC_VIP_GROUP_URL || "#",
     spaDayCatalog: process.env.NEXT_PUBLIC_SPA_CATALOG_URL || "#",
     scientificArticle: process.env.NEXT_PUBLIC_ARTICLE_URL || "#",
+    /** Ver as avaliações no Google */
+    googleReviews:
+      "https://search.google.com/local/reviews?placeid=ChIJaT8XnGcfqwcR4qeVq57fe_4",
+    /** Abre direto a janela para a cliente deixar uma avaliação */
+    googleWriteReview:
+      "https://search.google.com/local/writereview?placeid=ChIJaT8XnGcfqwcR4qeVq57fe_4",
   },
+  
 } as const;
 
 export const fullAddress = `${siteConfig.address.street} – ${siteConfig.address.venue}, ${siteConfig.address.district}, ${siteConfig.address.city} – ${siteConfig.address.state}`;

@@ -14,6 +14,7 @@ import { ResultsSection } from "@/components/sections/ResultsSection";
 import { ScienceSection } from "@/components/sections/ScienceSection";
 import { SpaDaySection } from "@/components/sections/SpaDaySection";
 import { VipGroupSection } from "@/components/sections/VipGroupSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 
 export default function HomePage() {
   return (
@@ -29,6 +30,7 @@ export default function HomePage() {
         <CourtesiesSection />
         <SpaDaySection />
         <ResultsSection />
+        <TestimonialsSection />
         <ScienceSection />
         <LocationSection />
         <VipGroupSection />

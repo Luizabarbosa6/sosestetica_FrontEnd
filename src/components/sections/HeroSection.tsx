@@ -24,7 +24,7 @@ export function HeroSection() {
       <HeroVideo src={media.hero.video} poster={media.hero.poster} />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-wine-deep/70 via-wine/55 to-wine-deep/90"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-wine-deep/45 via-wine/20 to-wine-deep/65"
       />
 
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-6 pb-28 pt-28 text-center">
@@ -32,10 +32,16 @@ export function HeroSection() {
           Recife · desde {siteConfig.foundedYear}
         </p>
 
-        <h1 className="mt-8 font-serif leading-none">
-          <span className="block text-7xl md:text-8xl">SOS</span>
-          <span className="mt-1 block text-6xl italic md:text-7xl">Estética</span>
-        </h1>
+        <div className="mt-8 flex items-center justify-center gap-5 md:gap-10">
+          <span aria-hidden className="h-px w-8 bg-sand/70 md:w-16" />
+
+          <h1 className="font-serif leading-none">
+            <span className="block text-7xl md:text-8xl">SOS</span>
+            <span className="mt-1 block text-6xl italic md:text-7xl">Estética</span>
+          </h1>
+
+          <span aria-hidden className="h-px w-8 bg-sand/70 md:w-16" />
+        </div>
 
         <p className="mt-8 font-serif text-2xl italic text-cream md:text-3xl">{siteConfig.tagline}</p>
         <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.3em] text-sand">

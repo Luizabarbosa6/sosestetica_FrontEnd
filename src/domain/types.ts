@@ -28,11 +28,12 @@ export interface Procedure {
   goodToKnow?: readonly string[];
 }
 
-export interface Owner {
+export type Owner = {
   name: string;
   role: string;
   instagram?: string;
-}
+  image?: string; // ex.: "/images/owners/gabriela.jpg"
+};
 
 export interface ConditionGroup {
   id: string;

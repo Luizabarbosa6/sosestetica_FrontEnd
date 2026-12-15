@@ -24,7 +24,7 @@ export function LocationSection() {
           </div>
 
           <div className="space-y-6 bg-blush p-8 md:p-10">
-            <p className="flex items-start gap-3">
+            <div className="flex items-start gap-3">
               <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-gold" />
               <address className="not-italic leading-relaxed">
                 {address.street}
@@ -33,7 +33,7 @@ export function LocationSection() {
                 <br />
                 {address.district}, {address.city} – {address.state}
               </address>
-            </p>
+            </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={getGoogleMapsUrl()} leadingIcon={<Map aria-hidden className="size-4" />}>

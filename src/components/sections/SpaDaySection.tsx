@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { OpenBookingButton } from "@/components/features/booking/OpenBookingButton";
-import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { Container } from "@/components/ui/Container";
@@ -14,15 +13,23 @@ export function SpaDaySection() {
     <Section id="spa-day" tone="sand" labelledBy="spa-day-title">
       <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <Reveal>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-blush shadow-xl shadow-wine/10 lg:aspect-[5/6]">
-            <Image
-              src={spaDay.image.src}
-              alt={spaDay.image.alt}
-              fill
-              sizes="(min-width: 1024px) 540px, 90vw"
-              className="object-cover"
+          <div className="relative">
+            <div
+              aria-hidden
+              className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border border-gold/60 md:translate-x-4 md:translate-y-4"
             />
-            <Badge className="absolute left-4 top-4">Spa Day</Badge>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-blush lg:aspect-[5/6]">
+              <Image
+                src={spaDay.image.src}
+                alt={spaDay.image.alt}
+                fill
+                sizes="(min-width: 1024px) 540px, 90vw"
+                className="object-cover"
+              />
+              <span className="absolute bottom-4 left-4 rounded-full bg-cream/90 px-4 py-2 text-xs font-medium uppercase tracking-[0.15em] text-wine backdrop-blur-sm">
+                Spa Day
+              </span>
+            </div>
           </div>
         </Reveal>
 
