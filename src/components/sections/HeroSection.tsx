@@ -19,9 +19,9 @@ export function HeroSection() {
         fill
         priority
         sizes="100vw"
-        className="-z-30 hidden object-cover motion-reduce:block"
+        className="-z-30 object-cover"
       />
-      <HeroVideo src={media.hero.video} poster={media.hero.poster} />
+      <HeroVideo src={media.hero.video} />
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-gradient-to-b from-wine-deep/45 via-wine/20 to-wine-deep/65"

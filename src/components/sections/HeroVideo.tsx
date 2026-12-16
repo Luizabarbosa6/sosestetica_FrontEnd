@@ -1,18 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 interface HeroVideoProps {
   src: string;
-  poster: string;
 }
 
-/**
- * Vídeo de fundo, sem controles. O `muted` precisa estar ativo ANTES do autoplay ser
- * avaliado pelo Safari, por isso é definido assim que o elemento é criado (callback ref).
- */
-export function HeroVideo({ src, poster }: HeroVideoProps) {
+
+export function HeroVideo({ src }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [playing, setPlaying] = useState(false);
 
   const setRef = useCallback((video: HTMLVideoElement | null) => {
     videoRef.current = video;
@@ -29,15 +26,20 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
     const video = videoRef.current;
     if (!video) return;
 
+    const onPlaying = () => setPlaying(true);
     const tryPlay = () => {
       void video.play().catch(() => {
-        /* autoplay bloqueado: o poster continua visível, sem botão de play */
+        /* autoplay bloqueado: o vídeo continua invisível e o poster aparece */
       });
     };
 
-    tryPlay();
+    video.addEventListener("playing", onPlaying);
     video.addEventListener("loadedmetadata", tryPlay);
     video.addEventListener("canplay", tryPlay);
+
+    // Caso o vídeo já tenha começado antes de o React anexar o listener
+    if (!video.paused && video.readyState >= 3) setPlaying(true);
+    tryPlay();
 
     // Se o Safari bloquear, tenta de novo no primeiro toque ou rolagem
     const onInteraction = () => {
@@ -49,6 +51,7 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
     window.addEventListener("scroll", onInteraction, { passive: true });
 
     return () => {
+      video.removeEventListener("playing", onPlaying);
       video.removeEventListener("loadedmetadata", tryPlay);
       video.removeEventListener("canplay", tryPlay);
       window.removeEventListener("touchstart", onInteraction);
@@ -59,14 +62,15 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
   return (
     <video
       ref={setRef}
-      className="hero-video pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden"
+      className={`hero-video pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-700 motion-reduce:hidden ${
+        playing ? "opacity-100" : "opacity-0"
+      }`}
       src={src}
       autoPlay
       muted
       loop
       playsInline
       preload="auto"
-      poster={poster}
       controls={false}
       disablePictureInPicture
       disableRemotePlayback
