@@ -3,7 +3,7 @@ export const media = {
     /** Vídeo de fundo do topo: public/videos/hero.mp4 */
     video: "/videos/hero.mp4",
     /** Imagem exibida enquanto o vídeo carrega: public/images/hero-poster.* */
-    poster: "/images/hero-poster.svg",
+    poster: "/images/hero-poster.jpg",
   },
   owners: {
     /** Retrato (3:4 ou 4:5): public/images/owners/gabriela.jpg */
