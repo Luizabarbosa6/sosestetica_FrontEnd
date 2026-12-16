@@ -1,28 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 interface HeroVideoProps {
   src: string;
   poster: string;
 }
 
+/**
+ * Vídeo de fundo, sem controles. O `muted` precisa estar ativo ANTES do autoplay ser
+ * avaliado pelo Safari, por isso é definido assim que o elemento é criado (callback ref).
+ */
 export function HeroVideo({ src, poster }: HeroVideoProps) {
-  const ref = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  useEffect(() => {
-    const video = ref.current;
+  const setRef = useCallback((video: HTMLVideoElement | null) => {
+    videoRef.current = video;
     if (!video) return;
-
     video.muted = true;
     video.defaultMuted = true;
     video.setAttribute("muted", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
+    video.controls = false;
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
 
     const tryPlay = () => {
       void video.play().catch(() => {
-        /* autoplay bloqueado (pouca energia/economia de dados): o poster continua visível */
+        /* autoplay bloqueado: o poster continua visível, sem botão de play */
       });
     };
 
@@ -30,7 +39,7 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
     video.addEventListener("loadedmetadata", tryPlay);
     video.addEventListener("canplay", tryPlay);
 
-    // Safari com Modo de Pouca Energia: tenta de novo no primeiro toque/rolagem
+    // Se o Safari bloquear, tenta de novo no primeiro toque ou rolagem
     const onInteraction = () => {
       tryPlay();
       window.removeEventListener("touchstart", onInteraction);
@@ -49,17 +58,20 @@ export function HeroVideo({ src, poster }: HeroVideoProps) {
 
   return (
     <video
-      ref={ref}
-      className="absolute inset-0 z-0 h-full w-full object-cover motion-reduce:hidden"
+      ref={setRef}
+      className="hero-video pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden"
+      src={src}
       autoPlay
       muted
       loop
       playsInline
       preload="auto"
       poster={poster}
+      controls={false}
+      disablePictureInPicture
+      disableRemotePlayback
       aria-hidden
-    >
-      <source src={src} type="video/mp4" />
-    </video>
+      tabIndex={-1}
+    />
   );
 }
